@@ -219,7 +219,7 @@ def main():
     parser.add_argument("--source-csv", type=Path, default=group / "csv" / "DBtrainrides-with-links.csv")
     parser.add_argument("--regenerate-shapes", action="store_true", help="Run the official Astrea library and rebuild shapes.ttl.")
     parser.add_argument("--ontology", type=Path, default=group / "ontology" / "db-delays.ttl")
-    parser.add_argument("--astrea-dir", type=Path, default=group.parents[1] / "tmp" / "astrea")
+    parser.add_argument("--astrea-dir", type=Path, default=group / "tmp" / "astrea")
     parser.add_argument("--java", default="java", help="Java executable with source-file execution support.")
     parser.add_argument(
         "--refresh-corrections", action="store_true",

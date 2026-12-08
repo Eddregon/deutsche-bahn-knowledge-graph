@@ -110,9 +110,9 @@ value.
 From the repository root, the source-to-report workflow is:
 
 ```powershell
-python HandsOn/Group07/transformation/validate_shacl.py --fix-source-csv
-python HandsOn/Group07/transformation/generate_graph.py --with-links
-python HandsOn/Group07/transformation/validate_shacl.py
+python transformation/validate_shacl.py --fix-source-csv
+python transformation/generate_graph.py --with-links
+python transformation/validate_shacl.py
 ```
 
 The first command applies only the reviewed station-specific old/new matches
@@ -126,7 +126,7 @@ twelve initial violations; it is not overwritten when validating the clean sourc
 To regenerate the shapes with an actual Astrea run and validate the main TTL:
 
 ```powershell
-python HandsOn/Group07/transformation/validate_shacl.py --regenerate-shapes --java "C:/Program Files/JetBrains/PyCharm 2026.2.3/jbr/bin/java.exe"
+python transformation/validate_shacl.py --regenerate-shapes --java "C:/Program Files/JetBrains/PyCharm 2026.2.3/jbr/bin/java.exe"
 ```
 
 Adjust `--java` to the installed Java executable, or omit it if `java` is on PATH.
@@ -149,7 +149,7 @@ From the repository root, with pySHACL installed:
 
 ```powershell
 python -m pip install pyshacl==0.40.1
-python -m pyshacl -s HandsOn/Group07/shacl/shapes.ttl -m -i none -f turtle -o HandsOn/Group07/shacl/report.ttl HandsOn/Group07/rdf/knowledge-graph-with-links.ttl
+python -m pyshacl -s shacl/shapes.ttl -m -i none -f turtle -o shacl/report.ttl rdf/knowledge-graph-with-links.ttl
 ```
 
 No second corrected TTL is needed: the main linked CSV and its generated TTL now

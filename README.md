@@ -1,5 +1,22 @@
-Course 2026-2027-ODKG Group 6
-=============================
+# Deutsche Bahn Delays Knowledge Graph
+
+University project by Group 7 for the Open Data and Knowledge Graphs course at Universidad Politécnica de Madrid (UPM), 2026.
+
+We turned a 1,000-row sample of German train delay data into an RDF knowledge graph linked to Wikidata. A web app uses it to map delays by station.
+
+**Tools:** OpenRefine, RML, RDF, OWL, SPARQL, SHACL, GraphDB
+
+**My contribution (Edgar Barrios):** linking stations, cities and regions to Wikidata, helping clean the data, and contributing to the RML mappings.
+
+**Where to look:**
+- [Ontology](ontology/db-delays.ttl)
+- [RML mappings](mappings/db-delays-mapping-with-links.rml)
+- [Final knowledge graph](rdf/knowledge-graph-with-links.ttl)
+- [SPARQL queries](rdf/queries-with-links.sparql)
+- [Web app](app/web)
+
+This repository contains only our group's folder and its commit history, extracted from [our fork of the course repository](https://github.com/ludwigschdt/Curso2026-2027-ODKG).
+
 Group members:
 - Numidia Nimhaoulin (numidia17)
 - Camille Rouzaud (Marcelo Uliaduz)
@@ -31,7 +48,7 @@ the cleaning. Apply `lodrefine/operations-with-links.json` to the cleaned CSV
 containing all three slugs to replay reconciliation, corrections and slug updates.
 The reconciliation history uses `https://wikidata-reconciliation.wmcloud.org/en/api`.
 
-From `Group07`, regenerate the graphs after updating the CSVs or mappings:
+From the repository root, regenerate the graphs after updating the CSVs or mappings:
 ```bash
 python transformation/generate_graph.py
 python transformation/generate_graph.py --with-links
@@ -95,8 +112,8 @@ sbx ports <name> --publish 8000:8000
 ```
 it should be 
 ```bash
-sbx ports shell-Group07 --publish 7200:7200
-sbx ports shell-Group07 --publish 8000:8000
+sbx ports shell-deutsche-bahn-knowledge-graph --publish 7200:7200
+sbx ports shell-deutsche-bahn-knowledge-graph --publish 8000:8000
 ```
 
 5. **Congratulation**
@@ -105,6 +122,6 @@ Front at : http://localhost:8000
 
 You may clean your redirections using :
 ```bash
-sbx ports shell-Group07 --unpublish 7200:7200
-sbx ports shell-Group07 --unpublish 8000:8000
+sbx ports shell-deutsche-bahn-knowledge-graph --unpublish 7200:7200
+sbx ports shell-deutsche-bahn-knowledge-graph --unpublish 8000:8000
 ```

@@ -29,7 +29,7 @@ def main():
         config_path = "transformation/config.ini"
         output_path = rdf_dir / "knowledge-graph.ttl"
 
-    # Paths in the configuration files are relative to Group07.
+    # Paths in the configuration files are relative to the repository root.
     os.chdir(group_dir)
 
     graph = morph_kgc.materialize(config_path)

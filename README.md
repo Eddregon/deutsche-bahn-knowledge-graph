@@ -6,7 +6,7 @@ We turned a 1,000-row sample of German train delay data into an RDF knowledge gr
 
 **Tools:** OpenRefine, RML, RDF, OWL, SPARQL, SHACL, GraphDB
 
-**My contribution (Edgar Barrios):** linking stations, cities and regions to Wikidata, helping clean the data, and contributing to the RML mappings.
+**My contribution (Edgar Barrios):** linking cities and regions to Wikidata, helping clean the data, and contributing to the RML mappings.
 
 **Where to look:**
 - [Ontology](ontology/db-delays.ttl)
